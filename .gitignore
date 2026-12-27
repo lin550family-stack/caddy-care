@@ -1,0 +1,5 @@
+# 忽略本機暫存與原始試算表（避免未清理之原始檔上傳）
+caddy相關費用.xlsx
+~$*.xlsx
+.DS_Store
+Thumbs.db
