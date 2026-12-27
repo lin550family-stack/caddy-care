@@ -114,15 +114,15 @@ async function main() {
   const data = JSON.parse(raw);
   const info = findLatestOilService(data);
   const today = process.env.OVERRIDE_TODAY || getTaipeiTodayIso();
-  const isDueToday = today === info.notifyDate;
+  const isDueThisMonth = today.slice(0, 7) === info.notifyDate.slice(0, 7);
 
   console.log(`車輛：${info.vehicleName}`);
   console.log(`上次機油保養日期：${info.lastOilDate}`);
   console.log(`通知日期（+1年）：${info.notifyDate}`);
   console.log(`今天日期（台北）：${today}`);
-  console.log(`今日是否到達通知日：${isDueToday ? '是' : '否'}`);
+  console.log(`本月是否為滿一年通知月份：${isDueThisMonth ? '是' : '否'}`);
 
-  const messageText = buildLineMessage(info, isForce && !isDueToday);
+  const messageText = buildLineMessage(info, isForce && !isDueThisMonth);
 
   if (isDryRun) {
     console.log('\n--- Dry Run 訊息預覽 ---');
@@ -130,8 +130,8 @@ async function main() {
     return;
   }
 
-  if (!isDueToday && !isForce) {
-    console.log('尚未到達機油保養滿一年通知日，本次不發送推播。');
+  if (!isDueThisMonth && !isForce) {
+    console.log('本月尚未到達機油保養滿一年通知月份，本次不發送推播。');
     return;
   }
 

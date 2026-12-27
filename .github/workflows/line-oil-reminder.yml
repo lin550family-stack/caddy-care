@@ -2,8 +2,8 @@ name: LINE 機油保養推播通知 (MY AI HELPER)
 
 on:
   schedule:
-    # 每日台灣時間 09:00 (UTC 01:00) 檢查是否到達「上次機油保養日 + 1 年」
-    - cron: '0 1 * * *'
+    # 每月 1 號台灣時間 09:00 (UTC 01:00) 檢查是否到達「上次機油保養日 + 1 年」所在月份
+    - cron: '0 1 1 * *'
   workflow_dispatch:
     inputs:
       force_send:
