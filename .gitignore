@@ -3,3 +3,5 @@ caddy相關費用.xlsx
 ~$*.xlsx
 .DS_Store
 Thumbs.db
+.env.line.local
+
